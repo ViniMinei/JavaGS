@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Login - Equilíbrio</title>
+    <link rel="stylesheet" href="/src/main/resources/static/styles.css" th:href="@{/styles.css}" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+</head>
+<body>
+<div class="container">
+    <main class="card">
+        <h2>Entrar no sistema</h2>
+
+        <div th:if="${param.error}" class="messages"><div class="error">Credenciais inválidas.</div></div>
+        <div th:if="${param.logout}" class="messages"><div class="success">Você saiu com sucesso.</div></div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="form-row">
+                <div class="field">
+                    <label for="username">Usuário</label>
+                    <input id="username" name="username" type="text" required />
+                </div>
+                <div class="field">
+                    <label for="password">Senha</label>
+                    <input id="password" name="password" type="password" required />
+                </div>
+            </div>
+
+            <div class="mt-8">
+                <button class="btn" type="submit">Entrar</button>
+                <a class="btn ghost" th:href="@{/}">Voltar</a>
+            </div>
+        </form>
+        <p class="mt-8" style="color:var(--muted)">Usuários de teste: <strong>admin/admin</strong> ou <strong>user/user</strong></p>
+    </main>
+</div>
+</body>
+</html>

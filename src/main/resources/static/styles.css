@@ -1,0 +1,76 @@
+/* Basic application styles for Equilíbrio */
+:root{
+  --max-width: 980px;
+  --accent: #2c7be5;
+  --muted: #6b6f76;
+  --bg: #f7f9fc;
+  --card: #ffffff;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: "Segoe UI", Roboto, -apple-system, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:#222;
+  line-height:1.4;
+}
+
+.container{
+  max-width:var(--max-width);
+  margin:24px auto;
+  padding:18px;
+  background:transparent;
+}
+
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+}
+
+header h1{font-size:1.4rem; margin:0; color:var(--accent)}
+nav a{color:var(--accent); text-decoration:none; margin:0 8px}
+nav a:hover{text-decoration:underline}
+
+main.card, .card{
+  background:var(--card);
+  border-radius:8px;
+  box-shadow:0 1px 3px rgba(30,30,30,0.06);
+  padding:18px;
+}
+
+table{width:100%; border-collapse:collapse; margin-top:12px}
+th, td{padding:8px 10px; text-align:left; border-bottom:1px solid #eef2f6}
+th{font-weight:600; color:var(--muted); font-size:0.95rem}
+
+.form-row{display:flex; gap:10px; flex-wrap:wrap}
+.form-row .field{flex:1 1 220px}
+label{display:block; font-size:0.85rem; color:var(--muted); margin-bottom:6px}
+input[type="text"], input[type="email"], input[type="password"], input[type="time"], input[type="datetime-local"], select, textarea{
+  width:100%; padding:8px 10px; border:1px solid #dfe6ee; border-radius:6px; background:white
+}
+
+.btn{display:inline-block; padding:8px 12px; border-radius:6px; background:var(--accent); color:#fff; text-decoration:none; border:none; cursor:pointer}
+.btn.secondary{background:#6c757d}
+.btn.ghost{background:transparent; color:var(--accent); border:1px solid #dfe6ee}
+
+.messages{margin:12px 0}
+.messages .success{color:green; background:#ecf9f1; padding:8px 10px; border-radius:6px}
+.messages .error{color:#9b1c1c; background:#fff2f2; padding:8px 10px; border-radius:6px}
+
+footer{font-size:0.85rem; color:var(--muted); margin-top:18px}
+
+@media (max-width:640px){
+  header{flex-direction:column; align-items:flex-start}
+  .form-row{flex-direction:column}
+}
+
+/* small helper spacing */
+.mt-8{margin-top:8px}
+.mb-8{margin-bottom:8px}
+
+/* Table actions */
+.actions{display:flex; gap:8px}

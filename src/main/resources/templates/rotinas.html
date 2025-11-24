@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Rotinas</title>
+    <link rel="stylesheet" href="/src/main/resources/static/styles.css" th:href="@{/styles.css}" />
+</head>
+<body>
+    <div th:replace="fragments :: header"></div>
+
+    <main>
+        <h2>Rotinas</h2>
+        <a th:href="@{/app}">Voltar</a>
+
+        <section>
+            <h3>Criar Rotina</h3>
+            <form th:action="@{/app/rotinas}" th:object="${rotinaForm}" method="post">
+                <label>Usuário:
+                    <select th:field="*{usuario.id}">
+                        <option th:each="u : ${usuarios}" th:value="${u.id}" th:text="${u.nome}"></option>
+                    </select>
+                </label><br />
+                <label>Inicio expediente: <input th:field="*{horaInicioExpediente}" type="time" required /></label><br />
+                <label>Fim expediente: <input th:field="*{horaFimExpediente}" type="time" required /></label><br />
+                <label>Almoço início: <input th:field="*{intervaloAlmocoInicio}" type="time" /></label><br />
+                <label>Almoço fim: <input th:field="*{intervaloAlmocoFim}" type="time" /></label><br />
+                <label>Tempo máximo sentado (min): <input th:field="*{tempoMaximoSentado}" type="number" value="60" /></label><br />
+                <button type="submit">Criar</button>
+            </form>
+        </section>
+
+        <section>
+            <h3>Lista de Rotinas</h3>
+            <table border="1">
+                <thead><tr><th>ID</th><th>Usuário</th><th>Inicio</th><th>Fim</th><th>Almoço</th><th>TempoSentado</th></tr></thead>
+                <tbody>
+                <tr th:each="r : ${rotinas}">
+                    <td th:text="${r.id}"></td>
+                    <td th:text="${r.usuario != null ? r.usuario.nome : 'N/A'}"></td>
+                    <td th:text="${r.horaInicioExpediente}"></td>
+                    <td th:text="${r.horaFimExpediente}"></td>
+                    <td th:text="${r.intervaloAlmocoInicio} + ' - ' + ${r.intervaloAlmocoFim}"></td>
+                    <td th:text="${r.tempoMaximoSentado}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <div th:replace="fragments :: footer"></div>
+</body>
+</html>

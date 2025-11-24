@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Equilíbrio - Home</title>
+    <link rel="stylesheet" href="/src/main/resources/static/styles.css" th:href="@{/styles.css}" />
+</head>
+<body>
+    <div th:replace="fragments :: header"></div>
+
+    <main>
+        <h2>Painel</h2>
+        <ul>
+            <li><a th:href="@{/app/usuarios}">Usuários</a></li>
+            <li><a th:href="@{/app/rotinas}">Rotinas</a></li>
+            <li><a th:href="@{/app/notificacoes}">Notificações</a></li>
+            <li><a th:href="@{/app/configuracoes}">Configurações</a></li>
+        </ul>
+    </main>
+
+    <div th:replace="fragments :: footer"></div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Configurações</title>
+    <link rel="stylesheet" href="/src/main/resources/static/styles.css" th:href="@{/styles.css}" />
+</head>
+<body>
+    <div th:replace="fragments :: header"></div>
+
+    <main>
+        <h2>Configurações</h2>
+        <a th:href="@{/app}">Voltar</a>
+
+        <section>
+            <h3>Criar / Atualizar Configurações</h3>
+            <form th:action="@{/app/configuracoes}" th:object="${configuracoesForm}" method="post">
+                <label>Usuário:
+                    <select th:field="*{usuario.id}">
+                        <option th:each="u : ${usuarios}" th:value="${u.id}" th:text="${u.nome}"></option>
+                    </select>
+                </label><br />
+                <label>Notificações Ativas: <input th:field="*{notificacoesAtivas}" type="checkbox" /></label><br />
+                <label>Som Ativado: <input th:field="*{somAtivado}" type="checkbox" /></label><br />
+                <label>Notificação Almoço: <input th:field="*{notificacaoAlmoco}" type="checkbox" /></label><br />
+                <label>Notificação Pausa: <input th:field="*{notificacaoPausa}" type="checkbox" /></label><br />
+                <label>Notificação Ergonomia: <input th:field="*{notificacaoErgonomia}" type="checkbox" /></label><br />
+                <label>Idioma: <input th:field="*{idioma}" value="pt_BR" /></label><br />
+                <label>Tema: <input th:field="*{tema}" value="claro" /></label><br />
+                <button type="submit">Salvar</button>
+            </form>
+        </section>
+    </main>
+
+    <div th:replace="fragments :: footer"></div>
+</body>
+</html>

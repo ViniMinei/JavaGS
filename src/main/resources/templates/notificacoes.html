@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Notificações</title>
+    <link rel="stylesheet" href="/src/main/resources/static/styles.css" th:href="@{/styles.css}" />
+</head>
+<body>
+    <div th:replace="fragments :: header"></div>
+
+    <main>
+        <h2>Notificações</h2>
+        <a th:href="@{/app}">Voltar</a>
+
+        <section>
+            <h3>Criar Notificação</h3>
+            <form th:action="@{/app/notificacoes}" th:object="${notificacaoForm}" method="post">
+                <label>Usuário:
+                    <select th:field="*{usuario.id}">
+                        <option th:each="u : ${usuarios}" th:value="${u.id}" th:text="${u.nome}"></option>
+                    </select>
+                </label><br />
+                <label>Tipo: <input th:field="*{tipo}" placeholder="PAUSA|ALMOCO|ERGONOMIA" /></label><br />
+                <label>Horário: <input th:field="*{horarioDisparo}" type="datetime-local" required /></label><br />
+                <label>Mensagem: <input th:field="*{mensagem}" required /></label><br />
+                <button type="submit">Criar</button>
+            </form>
+        </section>
+
+        <section>
+            <h3>Lista de Notificações</h3>
+            <table border="1">
+                <thead><tr><th>ID</th><th>Usuário</th><th>Tipo</th><th>Horário</th><th>Mensagem</th><th>Status</th></tr></thead>
+                <tbody>
+                <tr th:each="n : ${notificacoes}">
+                    <td th:text="${n.id}"></td>
+                    <td th:text="${n.usuario != null ? n.usuario.nome : 'N/A'}"></td>
+                    <td th:text="${n.tipo}"></td>
+                    <td th:text="${n.horarioDisparo}"></td>
+                    <td th:text="${n.mensagem}"></td>
+                    <td th:text="${n.status}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <div th:replace="fragments :: footer"></div>
+</body>
+</html>

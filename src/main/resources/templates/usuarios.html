@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Usuários</title>
+    <link rel="stylesheet" href="/src/main/resources/static/styles.css" th:href="@{/styles.css}" />
+</head>
+<body>
+    <div th:replace="fragments :: header"></div>
+
+    <main>
+        <h2>Usuários</h2>
+        <a th:href="@{/app}">Voltar</a>
+
+        <section>
+            <h3>Criar Usuário</h3>
+            <form th:action="@{/app/usuarios}" th:object="${usuarioForm}" method="post">
+                <label>Nome: <input th:field="*{nome}" required /></label><br />
+                <label>Email: <input th:field="*{email}" type="email" required /></label><br />
+                <label>Senha: <input th:field="*{senha}" type="password" required /></label><br />
+                <label>Cargo: <input th:field="*{cargo}" /></label><br />
+                <label>JornadaTipo: <input th:field="*{jornadaTipo}" placeholder="HIBRIDO|REMOTO|PRESENCIAL" /></label><br />
+                <button type="submit">Criar</button>
+            </form>
+        </section>
+
+        <section>
+            <h3>Lista de Usuários</h3>
+            <table border="1">
+                <thead><tr><th>ID</th><th>Nome</th><th>Email</th><th>Cargo</th><th>Jornada</th></tr></thead>
+                <tbody>
+                <tr th:each="u : ${usuarios}">
+                    <td th:text="${u.id}"></td>
+                    <td th:text="${u.nome}"></td>
+                    <td th:text="${u.email}"></td>
+                    <td th:text="${u.cargo}"></td>
+                    <td th:text="${u.jornadaTipo}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <div th:replace="fragments :: footer"></div>
+</body>
+</html>

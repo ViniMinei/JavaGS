@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title th:insert="${title}">Equilíbrio</title>
+    <link rel="stylesheet" href="/src/main/resources/static/styles.css" th:href="@{/styles.css}" />
+</head>
+<body>
+    <div th:fragment="header">
+        <header>
+            <h1>Equilíbrio</h1>
+            <nav>
+                <a th:href="@{/app}">Home</a> |
+                <a th:href="@{/app/usuarios}">Usuários</a> |
+                <a th:href="@{/app/rotinas}">Rotinas</a> |
+                <a th:href="@{/app/notificacoes}">Notificações</a> |
+                <a th:href="@{/app/configuracoes}">Configurações</a>
+            </nav>
+        </header>
+        <div th:if="${successMessage}" style="color:green; margin:10px 0;" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" style="color:red; margin:10px 0;" th:text="${errorMessage}"></div>
+    </div>
+
+    <div th:fragment="footer">
+        <footer>
+            <hr />
+            <small>Equilíbrio &copy; 2025</small>
+        </footer>
+    </div>
+</body>
+</html>
